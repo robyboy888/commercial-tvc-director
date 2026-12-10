@@ -54,5 +54,21 @@ Never apply beverage liquid templates to solid desserts, thick pastes, or baked 
 
 ## 5. Brand Palette & 90° Tabletop Redlines
 
-- **Campaign-true palette**: Derive colors from the SKU's actual flavor ingredients and current official campaign posters—never inherit corporate app UI colors (such as electric blue) or the reference video's palette.
+- **Campaign-true palette**: Derive colors from the SKU's actual flavor ingredients and current official campaign posters—never inherit corporate app UI colors (such as electric blue) or the reference video's palette. Lock explicit `#HEX` values and real font names directly in asset/layout specs.
 - **90° Overhead Full-Bleed Tabletop**: For split-screen lower-half tables (`S6`) and ingredient flat-lays (`S2`), strictly prompt **90-degree vertical top-down overhead** framing with **oversized hero ingredients (~20% of frame width per nut/fruit chunk)** packed edge-to-edge under the cup footprint. Eye-level wooden tables get cropped into blank boards behind the cup.
+
+---
+
+## 6. Layer 1 Transparency, Single-Hop Branching & Anti-Drift Rules
+
+- **Transparent cutout prompt hygiene**:
+  - **NEVER** include `checkerboard`, `grid`, `floor`, or `tabletop` in cutout prompts (`checkerboard` renders actual gray-white squares; surfaces leave fringe halos).
+  - For zero-shadow cutouts (drinks, floating nuts, icons): end with `isolated on a transparent background. No cast shadow.`
+  - For grounded cutouts needing contact occlusion: specify `soft, semi-transparent contact shadow`.
+  - If the image backend returns opaque JPEG instead of 4-channel RGBA PNG (`background="transparent"` unsupported), fall back to edge-seeded flood-fill + Gaussian feather + white decontamination verified on a dark `#21120B` QA sheet (`cutout_qa.png`) so bright whipped-cream highlights stay intact.
+- **Single-hop branching (never long edit chains)**:
+  - Lock **one sharp 1K–2K master still** first. Run every color variant, layer split, or prop swap as a **1–2 hop branch from that master**—never chain 4–5+ sequential edits (quality goes soft and proportions drift).
+  - If upscaling (`task="upscale"`), pass **image only with zero prompt text** (prompts trigger `400` errors on upscale endpoints) after finalizing all edits.
+- **Preservation clause & deterministic pixel lock**:
+  - When generating Start→End pairs or localized scene swaps (`S6`), append the preservation clause: `Keep the architecture, lighting, and camera angle unchanged. Change nothing else.`
+  - Never rely on AI-split layers or separate generations for pixel-locked `Frames` morphs (`0.53×–1.08×` scale drift occurs naturally). Composite clean verified PNG cutouts at identical center X / base Y coordinates over one identical locked 90° tabletop raster in code before uploading Start & End to Google Flow.

@@ -24,8 +24,9 @@ Produce 4A-grade vertical (9:16, 1080×1920) brand commercials without After Eff
 
 ## Pluggable Edit Packs (`packs/`)
 
-- **`pack_01_8act_fastcut`**: [packs/pack_01_8act_fastcut.md](packs/pack_01_8act_fastcut.md) — Proven 22–23s 8-act fast-cut product TVC (Hook → 4× Ingredient Macro → 50/50 Dual-SKU Morph Stage → 3-Column Split Montage → Dual-SKU End KV).
-- **Adding `pack_02+`**: To learn a new reference style without breaking core rules:
+- **`pack_01_8act_fastcut`**: [packs/pack_01_8act_fastcut.md](packs/pack_01_8act_fastcut.md) — Proven 22–23s 8-act fast-cut product TVC (Cover Poster Hook → Ingredient Flat-Lay & Flow Macros → 50/50 Dual-SKU Morph Stage → 3-Column Split Montage → Dual-SKU End KV).
+- **`pack_02_25d_parallax_depth`**: [packs/pack_02_25d_parallax_depth.md](packs/pack_02_25d_parallax_depth.md) — 16s 2.5D three-layer RGBA parallax depth TVC (`z-scene` backdrop → sandwiched editorial headline → `z-mid` hero SKU cutouts → `z-near` fast-drifting ingredients + Flow macro/morph clips).
+- **Adding `pack_03+`**: To learn a new reference style without breaking core rules:
   1. **Analyze first (read-only)**: Sample frames (`ffmpeg` 12-frame / transition zoom), document act count, beat durations, and pure-code transitions without modifying existing packs.
   2. **Add brand-neutral pack**: Write `packs/pack_0N_<style>.md` using variables (`heroTitle`, `skuA`, `skuB`), register it above, and test once with `hyperframes check --strict --json`.
 
@@ -40,10 +41,10 @@ Follow this sequence strictly. Never skip **Gate 1** before spending Google Flow
 
 ### Step 2 — Brand Research, Palette Lock & Stills (0 Video Credits)
 1. **Verify real brand & product specs**: Research official ingredients, physical state (thin liquid / thick sauce / solid dessert / pastry), official cup/packaging markings, and seasonal campaign poster palette. **Never inherit the reference ad's palette or corporate app UI colors** (e.g., avoid electric blue on a warm caramel coffee spot).
-2. **Generate Layer 1 stills & cutouts**:
-   - Hero dual-SKU / product keyframe(s) (`9:16`).
+2. **Generate Layer 1 stills & cutouts (single-hop branching)**:
+   - Lock one sharp 1K–2K master keyframe first (`9:16`), then branch color swaps, split views, and cutouts in **1–2 hops** from that master (never chain 4–5+ edits); apply `Keep the architecture, lighting, and camera angle unchanged. Change nothing else.` for locked-frame edits, and upscale final images with zero prompt text.
    - **90° vertical overhead full-bleed tabletop** with oversized ingredients (~20% frame width) arranged directly beneath the product zone (never eye-level wooden tables that crop empty in 50/50 split-screens).
-   - Product cutouts for split-screen / end-card lockups.
+   - **Transparent product cutouts**: Prompt `isolated on a transparent background. No cast shadow.` (never write `checkerboard`, `floor`, or `tabletop`), and fall back to edge-seeded flood-fill alpha matting if JPEG output is returned; lock `Frames` morph Start/End pairs deterministically in code to prevent `0.53×–1.08×` AI layer drift.
 3. **Run Pre-Shoot QA Artifacts**:
    - Render a **Font Specimen Card** (6–8 candidate local Chinese/English faces on the exact hero headline) to pick the brand-matched typeface.
    - Render a **Dark-Backdrop Cutout Sheet** (all cutouts over dark crimson/charcoal) to verify zero white fringes and accurate ingredient morphology.
