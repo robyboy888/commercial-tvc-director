@@ -68,11 +68,17 @@ Follow [references/pitfalls-and-physics.md](references/pitfalls-and-physics.md) 
 
 ### Step 5 — HyperFrames Assembly, Gate 3 & Final Render
 1. Scaffold modular HyperFrames project (`index.html` + `compositions/scene-*.html` inside `<template>`, variables on `<html>`, unique prefixed IDs, `data-track-index` lanes, `@font-face` in each scene).
-2. Mix clean Flow native foley (`data-has-audio="true"`, `data-volume`, `data-fade-in`/`out`) + optional beat-synced commercial BGM (`<audio id="bgm">`).
-3. **GATE 3 — Pre-Render Machine Check & 9-Grid Visual Review**:
+2. **Design Frame 0 as a Poster Cover Hook**: Author `S1` (`t = 0.000s`) so the brand pill, hero headline, subtitle, and SKU badges are all `opacity: 1` immediately on Frame 0 above unobstructed product visuals (never delay subtitle/badges via `opacity: 0` fade-in).
+3. Mix clean Flow native foley (`data-has-audio="true"`, `data-volume`, `data-fade-in`/`out`) + optional beat-synced commercial BGM (`<audio id="bgm">`).
+4. **GATE 3 — Pre-Render Machine Check & 9-Grid Visual Review**:
    - Run `hyperframes check --strict --json` (0 errors, 0 warnings across lint, layout, TikTok/Reels/Shorts safe zones, WCAG AA contrast, craft).
-   - Capture 9-frame contact sheet (`hyperframes snapshot --at ...`) covering every scene midpoint and transition seam; inspect visually (`read_file`). Fix any P0/P1 issues (max 1 fix round).
-4. Render `1080×1920` MP4 (`hyperframes render --quality delivery -o out/<brand>-tvc.mp4`), verify `ffprobe` streams + `hyperframes audio --json`, inspect one decoded MP4 frame, write `REVIEW.md`, and start `hyperframes preview --background` for user inspection.
+   - Capture 9-frame contact sheet (`hyperframes snapshot --at 0,...`) covering Frame 0, every scene midpoint, and transition seams; inspect visually (`read_file`). Fix any P0/P1 issues (max 1 fix round).
+5. Render `1080×1920` MP4 (`hyperframes render --quality delivery -o out/<brand>-tvc.raw.mp4`), export Frame 0 as standalone `out/<brand>-cover.jpg`, and embed it as `attached_pic` + `+faststart`:
+   ```powershell
+   ffmpeg -y -v error -ss 0 -i out/<brand>-tvc.raw.mp4 -vframes 1 -q:v 2 out/<brand>-cover.jpg
+   ffmpeg -y -v error -i out/<brand>-tvc.raw.mp4 -i out/<brand>-cover.jpg -map 0:v -map 0:a -map 1:v -c copy -disposition:v:1 attached_pic -movflags +faststart out/<brand>-tvc.mp4
+   ```
+   Verify `ffprobe` streams (`attached_pic=1`) + `hyperframes audio --json`, inspect decoded MP4 Frame 0 + mid/end frames, write `REVIEW.md`, and start `hyperframes preview --background`.
 
 ## References
 

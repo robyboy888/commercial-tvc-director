@@ -50,11 +50,12 @@ Enforce all three gates in order. Each gate allows **at most 1 fix round** befor
    - `layout`: 0 errors, 0 warnings (TikTok/Reels/Shorts 9:16 safe zones: `x: 120..888`, narrowing to `780` below `y: 840`; `y: 288..1248`)
    - `contrast`: 100% WCAG AA pass
    - `craft`: 0 errors, 0 warnings (`>= 28px` reading type, no `line_unread`, no `dead_stretch`)
-2. **9-Grid Contact Sheet Review**: Run `hyperframes snapshot --at ...` covering every act midpoint and morph/transition seam, then inspect the contact sheet + full-res key frames via `read_file`:
-   - [ ] Frame 0 is immediately sharp and gripping (never blank or logo-only).
+2. **9-Grid Contact Sheet Review**: Run `hyperframes snapshot --at 0,...` covering Frame 0, every act midpoint, and morph/transition seams, then inspect the contact sheet + full-res key frames via `read_file`:
+   - [ ] **Frame 0 Poster Cover Hook**: `t = 0.000s` is immediately complete, sharp, and gripping at `opacity: 1` (brand pill, headline, subtitle, and SKU badges visible with zero fade-in delay and zero cup overlap).
    - [ ] All headlines, center ribbons, and end-card lockups are geometrically centered (`x = 540px` for symmetric layouts) and never obscure hero drinks/products.
    - [ ] Split-screen columns align symmetrically with crisp gutters.
-3. **Final Artifact Verification**:
-   - Confirm output MP4 via `ffprobe` (`1080×1920`, target duration, `aac` audio stream present).
+3. **Final Artifact & Cover Verification**:
+   - Export standalone Frame 0 cover (`out/<brand>-cover.jpg`, `1080×1920`) and embed it into the final MP4 (`-disposition:v:1 attached_pic -movflags +faststart`).
+   - Confirm output MP4 via `ffprobe` (`1080×1920` `h264`, target duration, `aac` audio stream, and `mjpeg` `disposition:attached_pic=1` cover stream).
    - Run `hyperframes audio <out.mp4> --json` to verify measured loudness/peaks (and explicitly note in `REVIEW.md` that audio was measured programmatically, not heard).
-   - Decode at least 1 frame from the rendered MP4 via `ffmpeg` and inspect via `read_file`.
+   - Decode Frame 0 + key frames from the rendered MP4 via `ffmpeg` and inspect via `read_file`.
