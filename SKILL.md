@@ -26,7 +26,8 @@ Produce 4A-grade vertical (9:16, 1080×1920) brand commercials without After Eff
 
 - **`pack_01_8act_fastcut`**: [packs/pack_01_8act_fastcut.md](packs/pack_01_8act_fastcut.md) — Proven 22–23s 8-act fast-cut product TVC (Cover Poster Hook → Ingredient Flat-Lay & Flow Macros → 50/50 Dual-SKU Morph Stage → 3-Column Split Montage → Dual-SKU End KV).
 - **`pack_02_25d_parallax_depth`**: [packs/pack_02_25d_parallax_depth.md](packs/pack_02_25d_parallax_depth.md) — 16s 2.5D three-layer RGBA parallax depth TVC (`z-scene` backdrop → sandwiched editorial headline → `z-mid` hero SKU cutouts → `z-near` fast-drifting ingredients + Flow macro/morph clips).
-- **Adding `pack_03+`**: To learn a new reference style without breaking core rules:
+- **`pack_03_craft_storytelling`**: [packs/pack_03_craft_storytelling.md](packs/pack_03_craft_storytelling.md) — 19s craft & hardware engineering TVC + companion interactive scroll web showcase (SVG Arc Finish Dial → 8-step `THE METHOD` horizontal progress bar → CSS 3D / Flow extraction proof → Paper Spec Receipt End KV).
+- **Adding `pack_04+`**: To learn a new reference style without breaking core rules:
   1. **Analyze first (read-only)**: Sample frames (`ffmpeg` 12-frame / transition zoom), document act count, beat durations, and pure-code transitions without modifying existing packs.
   2. **Add brand-neutral pack**: Write `packs/pack_0N_<style>.md` using variables (`heroTitle`, `skuA`, `skuB`), register it above, and test once with `hyperframes check --strict --json`.
 
